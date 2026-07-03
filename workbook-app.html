@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Complete Recovery Workbook — Interactive | Narcissism Freedom</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff; --blue-100:#eef5fc; --blue-150:#e4eefa; --blue-line:#d7e6f6;
+  --gray-blue:#f3f5f8; --navy:#0f2038; --navy-soft:#17325a;
+  --ink:#121a2b; --body:#57616f; --body-soft:#7b8493;
+  --red:#c8262e; --red-soft:#e0555a; --brass:#b98c4c; --brass-soft:#d8b579;
+  --green:#2f9e63;
+  --line:rgba(18,26,43,0.1); --line-soft:rgba(18,26,43,0.07);
+  --font-display:'Fraunces', serif; --font-body:'Inter', sans-serif; --font-mono:'IBM Plex Mono', monospace;
+  --ease:cubic-bezier(.22,.9,.35,1);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{ font-family:var(--font-body); background:var(--white); color:var(--ink); line-height:1.65; height:100vh; overflow:hidden; }
+img{max-width:100%; display:block;}
+a{color:inherit;}
+button, textarea{font-family:inherit; color:inherit;}
+button{cursor:pointer; border:none; background:none;}
+h1,h2,h3{font-family:var(--font-display); font-weight:500; letter-spacing:-.01em; color:var(--ink);}
+::-webkit-scrollbar{ width:8px; }
+::-webkit-scrollbar-thumb{ background:var(--line); border-radius:8px; }
+
+.app{ display:grid; grid-template-columns:300px 1fr; height:100vh; }
+@media(max-width:860px){ .app{ grid-template-columns:1fr; } }
+
+/* SIDEBAR */
+.sidebar{
+  background:var(--navy); color:#fff; display:flex; flex-direction:column; height:100vh; overflow-y:auto;
+  transition:transform .35s var(--ease);
+}
+@media(max-width:860px){ .sidebar{ position:fixed; z-index:200; width:300px; transform:translateX(-100%); } .sidebar.open{ transform:translateX(0); } }
+.sidebar-head{ padding:26px 22px 18px; border-bottom:1px solid rgba(255,255,255,.12); }
+.sidebar-logo{ display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-size:18px; margin-bottom:18px; }
+.sidebar-logo img{ width:30px; height:30px; border-radius:50%; object-fit:cover; }
+.sidebar-progress-label{ font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; color:rgba(255,255,255,.6); margin-bottom:8px; text-transform:uppercase; }
+.sidebar-progress-track{ height:6px; border-radius:6px; background:rgba(255,255,255,.14); overflow:hidden; }
+.sidebar-progress-fill{ height:100%; background:linear-gradient(90deg, var(--brass), var(--red)); width:0%; transition:width .5s var(--ease); }
+.sidebar-progress-count{ font-size:12px; color:rgba(255,255,255,.7); margin-top:8px; }
+
+.week-group{ padding:16px 10px; }
+.week-label{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--brass-soft); padding:8px 12px 6px; }
+.day-item{
+  display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:10px 12px; border-radius:10px;
+  font-size:13.5px; color:rgba(255,255,255,.78); transition:background .2s;
+}
+.day-item:hover{ background:rgba(255,255,255,.06); }
+.day-item.active{ background:rgba(255,255,255,.12); color:#fff; }
+.day-check{ width:20px; height:20px; border-radius:50%; border:1.5px solid rgba(255,255,255,.3); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:11px; }
+.day-item.done .day-check{ background:var(--green); border-color:var(--green); }
+.day-item.done{ color:rgba(255,255,255,.55); }
+
+/* MAIN */
+.main{ height:100vh; overflow-y:auto; background:var(--white); }
+.topbar{
+  position:sticky; top:0; z-index:20; background:rgba(255,255,255,.92); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft); padding:16px 34px; display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.menu-toggle{ display:none; font-size:20px; }
+@media(max-width:860px){ .menu-toggle{ display:block; } .topbar{ padding:14px 20px; } }
+.topbar-title{ font-family:var(--font-mono); font-size:12px; letter-spacing:.08em; color:var(--body-soft); text-transform:uppercase; }
+.topbar-actions{ display:flex; gap:10px; align-items:center; }
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 20px; border-radius:100px; font-size:13.5px; font-weight:600; transition:transform .25s var(--ease), box-shadow .25s var(--ease); }
+.btn-primary{ background:linear-gradient(135deg, var(--red-soft), var(--red)); color:#fff; box-shadow:0 8px 20px -10px rgba(200,38,46,.5); }
+.btn-primary:hover{ transform:translateY(-2px); }
+.btn-outline{ background:transparent; border:1.5px solid var(--line); color:var(--ink); }
+.btn-outline:hover{ background:var(--blue-100); }
+.btn:disabled{ opacity:.4; cursor:not-allowed; transform:none !important; }
+
+.content{ max-width:760px; margin:0 auto; padding:50px 34px 100px; }
+@media(max-width:600px){ .content{ padding:34px 20px 90px; } }
+
+.day-eyebrow{ font-family:var(--font-mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+.day-eyebrow::before{ content:''; width:18px; height:1px; background:var(--red); }
+.content h1{ font-size:clamp(28px,4vw,40px); margin-bottom:20px; }
+.teaching{ font-size:16.5px; color:var(--body); margin-bottom:36px; max-width:620px; }
+
+.card{ background:var(--blue-100); border:1px solid var(--blue-line); border-radius:18px; padding:28px; margin-bottom:22px; }
+.card h3{ font-size:15px; font-family:var(--font-mono); letter-spacing:.04em; text-transform:uppercase; color:var(--navy-soft); margin-bottom:14px; }
+.card p.prompt{ font-size:15px; color:var(--ink); margin-bottom:16px; }
+textarea{
+  width:100%; min-height:110px; border:1px solid var(--blue-line); border-radius:12px; padding:14px 16px;
+  font-size:14.5px; resize:vertical; background:#fff; color:var(--ink);
+}
+textarea:focus{ outline:2px solid var(--brass-soft); outline-offset:1px; }
+.save-hint{ font-size:11.5px; color:var(--body-soft); margin-top:8px; font-family:var(--font-mono); }
+
+.affirmation-card{
+  background:linear-gradient(135deg, var(--navy), var(--navy-soft)); color:#fff; border-radius:18px; padding:32px;
+  margin-bottom:22px; text-align:center;
+}
+.affirmation-card .aff-label{ font-family:var(--font-mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--brass-soft); margin-bottom:14px; }
+.affirmation-card p{ font-family:var(--font-display); font-size:22px; font-style:italic; }
+
+.scripts{ display:flex; flex-direction:column; gap:14px; margin-bottom:22px; }
+.script-item{ background:#fff; border:1px solid var(--blue-line); border-radius:14px; padding:18px 20px; }
+.script-item .script-label{ font-size:12px; font-weight:600; color:var(--navy-soft); margin-bottom:8px; }
+.script-item .script-text{ font-size:14.5px; color:var(--ink); font-style:italic; margin-bottom:12px; }
+.copy-btn{ font-size:12px; padding:7px 14px; border-radius:100px; border:1px solid var(--line); color:var(--body); transition:background .2s; }
+.copy-btn:hover{ background:var(--blue-100); }
+.copy-btn.copied{ background:var(--green); border-color:var(--green); color:#fff; }
+
+.complete-row{ display:flex; align-items:center; gap:12px; margin:30px 0; padding:18px 22px; border:1px solid var(--line); border-radius:14px; }
+.complete-row input{ width:20px; height:20px; accent-color:var(--red); }
+.complete-row label{ font-size:14.5px; font-weight:600; }
+
+.nav-row{ display:flex; justify-content:space-between; gap:14px; padding-top:20px; border-top:1px solid var(--line-soft); }
+
+/* WELCOME */
+.welcome{ text-align:center; padding-top:20px; }
+.welcome .wc-badge{ width:64px; height:64px; border-radius:50%; margin:0 auto 22px; background:linear-gradient(135deg, var(--red-soft), var(--red)); display:flex; align-items:center; justify-content:center; }
+.welcome .wc-badge svg{ width:28px; height:28px; }
+.welcome h1{ font-size:clamp(28px,4.4vw,42px); max-width:560px; margin:0 auto 16px; }
+.welcome p{ color:var(--body); font-size:16px; max-width:480px; margin:0 auto 34px; }
+.welcome-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; max-width:640px; margin:0 auto 40px; text-align:left; }
+@media(max-width:640px){ .welcome-grid{ grid-template-columns:1fr 1fr; } }
+.welcome-grid .wf{ background:var(--blue-100); border:1px solid var(--blue-line); border-radius:14px; padding:18px; font-size:13px; color:var(--navy-soft); }
+
+.overlay-bg{ display:none; position:fixed; inset:0; background:rgba(15,32,56,.4); z-index:150; }
+.overlay-bg.show{ display:block; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="sidebar-logo"><img src="logo.jpg" alt="Narcissism Freedom logo"> Narcissism Freedom</div>
+      <div class="sidebar-progress-label">Your progress</div>
+      <div class="sidebar-progress-track"><div class="sidebar-progress-fill" id="progress-fill"></div></div>
+      <div class="sidebar-progress-count" id="progress-count">0 of 30 days complete</div>
+    </div>
+    <div id="day-list"></div>
+  </aside>
+
+  <div class="overlay-bg" id="overlay-bg"></div>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open day list">☰</button>
+      <div class="topbar-title" id="topbar-title">The Complete Recovery Workbook</div>
+      <div class="topbar-actions">
+        <a href="index.html" class="btn btn-outline" style="padding:9px 16px; font-size:13px;">Exit to Site</a>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<script>
+const CURRICULUM = {"weeks": [{"id": 1, "title": "Understanding What Happened", "range": "Days 1–7", "focus": "Trauma Bond Recovery"}, {"id": 2, "title": "Rebuilding Self-Worth", "range": "Days 8–14", "focus": "Self-Worth Rebuilding"}, {"id": 3, "title": "Setting Boundaries", "range": "Days 15–21", "focus": "Boundary-Setting Scripts"}, {"id": 4, "title": "Restoring Peace", "range": "Days 22–28", "focus": "Emotional Regulation"}, {"id": 5, "title": "Moving Forward", "range": "Days 29–30", "focus": "Integration"}], "days": [{"day": 1, "week": 1, "title": "Naming What Happened", "teaching": "Before you can heal from something, you have to be able to name it. Narcissistic abuse is often invisible from the outside and confusing from the inside — it doesn't always look like the version of abuse you were taught to recognize. Today isn't about diagnosing anyone. It's about giving yourself permission to call your experience what it was.", "exercise": "Write down three specific moments that, looking back, felt confusing or wrong at the time. Don't judge them yet — just get them out of your head and onto the page.", "reflection": "What word or phrase have you been avoiding using to describe what happened to you?", "affirmation": "I am allowed to trust what I experienced, even if no one else saw it."}, {"day": 2, "week": 1, "title": "Understanding the Pattern", "teaching": "Narcissistic abuse tends to follow a recognizable arc: idealization, devaluation, and discard — often repeating in cycles. Seeing the pattern laid out can be validating, because it shows you weren't imagining the whiplash. It was a pattern, and patterns can be studied.", "exercise": "Sketch a rough timeline of your relationship. Mark where it felt like idealization, where it shifted to devaluation, and any discard-and-return cycles you can identify.", "reflection": "Which phase of the cycle was hardest for you to recognize while it was happening?", "affirmation": "Understanding the pattern doesn't mean I caused it. It means I'm getting my clarity back."}, {"day": 3, "week": 1, "title": "The Trauma Bond Explained", "teaching": "A trauma bond forms when moments of intense connection are mixed with moments of intense pain, on an unpredictable schedule. Your nervous system learns to crave the relief that follows the hurt — which can make leaving feel like withdrawal, not liberation. This is a physiological response, not a character flaw.", "exercise": "List three 'high' moments and three 'low' moments from the relationship. Notice how close together they often were.", "reflection": "What does the pull back toward them actually feel like in your body?", "affirmation": "The pull I feel is chemistry, not truth. It will loosen with time and distance."}, {"day": 4, "week": 1, "title": "Why You Stayed", "teaching": "'Why didn't you just leave?' is one of the most damaging questions survivors hear, because it assumes leaving was simple. Trauma bonding, intermittent reinforcement, isolation, financial entanglement, children, hope, and fear of retaliation are all real reasons people stay. None of them make you weak.", "exercise": "Write your honest list of reasons you stayed, or keep going back. No editing for how it sounds to anyone else.", "reflection": "Which reason on your list do you judge yourself for the most — and would you judge a friend for the same reason?", "affirmation": "I stayed for reasons that made sense at the time. I can leave for reasons that make sense now."}, {"day": 5, "week": 1, "title": "Grieving the Relationship You Thought You Had", "teaching": "Part of this healing is grieving two things: the person who hurt you, and the person you believed they were — or could become. That second loss is often the harder one. Grief here isn't weakness. It's proof you're finally seeing clearly.", "exercise": "Write a short, unsent letter to the version of them you fell for — not the one who hurt you. Say what you need to say.", "reflection": "What are you grieving today that has nothing to do with missing them?", "affirmation": "I can grieve what I lost and still be glad I'm free."}, {"day": 6, "week": 1, "title": "Breaking the Hoovering Cycle", "teaching": "Hoovering is the attempt to pull you back in — through apologies, crises, nostalgia, guilt, or sudden charm — right when you start to gain distance. Recognizing hoovering for what it is can strip it of its power.", "exercise": "List the specific tactics they've used to pull you back before (a call, a memory, a 'we need to talk'). Naming them makes them easier to spot next time.", "reflection": "What is the story you tell yourself in the moment hoovering happens, and is it actually true?", "affirmation": "I can recognize the hook without taking the bait."}, {"day": 7, "week": 1, "title": "Week One Integration", "teaching": "You've spent a week looking directly at something you were once told to minimize or doubt. That takes real courage. Today is about consolidating what you've learned before moving into the next phase: rebuilding who you are.", "exercise": "Reread everything you've written this week. Underline the three lines that feel most true.", "reflection": "What do you understand about your experience now that you didn't understand seven days ago?", "affirmation": "I am building a clear, honest record of my own story."}, {"day": 8, "week": 2, "title": "Separating Their Voice From Yours", "teaching": "After a long enough exposure to criticism, it can start to sound like your own thoughts. One of the most powerful recovery skills is learning to catch that voice mid-sentence and ask: whose words are these, really?", "exercise": "Write down three harsh things you say to yourself often. Next to each, note whether it echoes something they used to say.", "reflection": "If you imagined that critical voice as literally coming from them, would you still believe it?", "affirmation": "Their voice is not my truth. I am learning to hear my own again."}, {"day": 9, "week": 2, "title": "Rediscovering Who You Were Before", "teaching": "Narcissistic relationships often quietly shrink a person's world — fewer hobbies, fewer friendships, less time for the things that made them feel like themselves. Recovery includes actively remembering, and reclaiming, who you were before that shrinking started.", "exercise": "List five things you loved doing, or were curious about, before this relationship. Circle one you'll do again this week.", "reflection": "What part of yourself do you miss the most?", "affirmation": "I am not starting over. I am coming back."}, {"day": 10, "week": 2, "title": "Challenging the Inner Critic", "teaching": "Self-worth rebuilds through repeated evidence, not a single decision to 'feel better.' Today's practice is about actively gathering that evidence, one instance at a time.", "exercise": "Write down one thing you did well this week, however small. Then write down what that says about your character, not just your performance.", "reflection": "What would it take for you to believe good things about yourself as easily as you believe hard ones?", "affirmation": "I don't have to earn my worth. I already have it."}, {"day": 11, "week": 2, "title": "Reclaiming Your Accomplishments", "teaching": "Gaslighting and constant criticism can erase a person's memory of their own competence. Rebuilding self-worth means actively re-collecting proof of your own capability, especially the proof that was dismissed at the time.", "exercise": "List five accomplishments — big or small — that were minimized, ignored, or claimed by someone else during the relationship.", "reflection": "How did it feel to write that list? What comes up when you reread it?", "affirmation": "My accomplishments are mine, whether or not anyone else ever acknowledged them."}, {"day": 12, "week": 2, "title": "Self-Compassion Practice", "teaching": "Many survivors are far kinder to everyone else than they are to themselves. Self-compassion isn't indulgence — research consistently links it to faster trauma recovery than self-criticism does.", "exercise": "Write a paragraph to yourself as if you were comforting a close friend who went through exactly what you went through.", "reflection": "What's one sentence from that paragraph you can say to yourself today?", "affirmation": "I offer myself the same compassion I would offer someone I love."}, {"day": 13, "week": 2, "title": "Identifying Your Values", "teaching": "A relationship built around someone else's needs can blur your own values — what actually matters to you, apart from keeping the peace. Clarifying your values gives you a compass for every decision ahead.", "exercise": "Circle your top five values from this list (or write your own): honesty, freedom, creativity, family, security, growth, humor, independence, connection, faith, adventure, stability.", "reflection": "Which of your top five values was hardest to live by in that relationship?", "affirmation": "My values are mine to define and mine to live by."}, {"day": 14, "week": 2, "title": "Week Two Integration — A Letter to Yourself", "teaching": "You've spent this week actively rebuilding the foundation that was worn down. That work compounds — each piece of evidence makes the next one easier to believe.", "exercise": "Write a short letter to yourself, to be reread on a hard day, reminding yourself of everything you rediscovered this week.", "reflection": "What would the you from two weeks ago think of the you writing this letter?", "affirmation": "I am becoming someone I trust again."}, {"day": 15, "week": 3, "title": "What Boundaries Actually Are", "teaching": "A boundary isn't a punishment, an ultimatum, or a way to control someone else's behavior. It's a statement of what you will and won't accept, and what you will do to protect your own peace. Boundaries are about you, not about changing them.", "exercise": "Write one boundary you want to set. Rewrite it so it describes your own action, not a demand on their behavior (e.g. 'I will end the call if you raise your voice,' not 'you need to stop yelling').", "reflection": "What has made boundaries feel unsafe or impossible for you in the past?", "affirmation": "A boundary is an act of self-respect, not an act of aggression."}, {"day": 16, "week": 3, "title": "Boundary Scripts — Co-Parents and Exes", "teaching": "Ongoing contact with an ex-partner, especially a co-parent, is one of the hardest boundary situations. Scripts help, because they take the improvisation — and the opening for manipulation — out of the moment.", "exercise": "Choose the script below closest to your situation and personalize it in your own words.", "reflection": "Which part of using a script out loud feels hardest to imagine?", "affirmation": "I can be brief, clear, and unavailable for a debate.", "scripts": [{"label": "Keeping contact business-only", "text": "I'm only going to respond to messages about [the kids / logistics]. I won't be responding to anything else."}, {"label": "Ending an escalating call", "text": "I'm going to end this call now. We can talk again when it's calm."}, {"label": "Declining a guilt-trip request", "text": "That doesn't work for me. Let me know the new pickup time once it's set."}]}, {"day": 17, "week": 3, "title": "Boundary Scripts — Family", "teaching": "Boundaries with a narcissistic parent or family member come with extra pressure — history, obligation, and other relatives who may not understand why you're pulling back. You're still allowed to protect your peace.", "exercise": "Choose the script below closest to your situation and personalize it in your own words.", "reflection": "Who in your life might not understand this boundary, and are you okay setting it anyway?", "affirmation": "I don't need everyone's permission to protect myself.", "scripts": [{"label": "Redirecting a personal question", "text": "I'm not discussing that with you. How's the weather been over there?"}, {"label": "Leaving a family gathering", "text": "I'm heading out now. Thank you for having me."}, {"label": "Limiting contact frequency", "text": "I'm going to check in monthly instead of weekly for a while. This isn't about punishment, it's what I need right now."}]}, {"day": 18, "week": 3, "title": "The Gray Rock Method", "teaching": "Gray rocking means becoming deliberately uninteresting — brief, neutral, unreactive — so there's nothing left for someone to feed on. It's not about coldness; it's a protective technique for situations where full no-contact isn't possible.", "exercise": "Practice writing three neutral, one-line responses you could give to a provoking question or comment.", "reflection": "Where in your life is gray rocking currently your safest option?", "affirmation": "I don't owe anyone an emotional reaction."}, {"day": 19, "week": 3, "title": "Boundaries With Friends and Coworkers", "teaching": "Boundary-setting is a skill that transfers. Practicing it in lower-stakes relationships — a friend, a coworker — builds the muscle for the higher-stakes ones.", "exercise": "Write one boundary you've been avoiding setting with someone outside the relationship that hurt you.", "reflection": "What's the smallest version of that boundary you could set this week?", "affirmation": "Practicing boundaries in small moments prepares me for the bigger ones.", "scripts": [{"label": "Declining extra work", "text": "I can't take that on right now, but I hope it goes well."}, {"label": "Ending an oversharing conversation kindly", "text": "I need to head out, but thank you for trusting me with that."}]}, {"day": 20, "week": 3, "title": "Holding the Line When They Push Back", "teaching": "The first response to a new boundary is often pushback — anger, guilt, charm, or escalation. This is called extinction burst: a last attempt to get the old response to work. Expecting it makes it easier to hold steady.", "exercise": "Write down what pushback usually looks like from the people in your life, so you can recognize it as pushback rather than a reason to give in.", "reflection": "What would help you hold a boundary the next time it's tested?", "affirmation": "Their reaction to my boundary is information, not an instruction to abandon it."}, {"day": 21, "week": 3, "title": "Week Three Integration — Your Boundary Plan", "teaching": "You now have language and scripts for boundaries you may have avoided for years. Today, put it together into something you can actually use.", "exercise": "Write your top three boundaries for the next 30 days, and one script or phrase you'll use for each.", "reflection": "Which of these three boundaries matters most to you right now?", "affirmation": "I am someone who protects her own peace."}, {"day": 22, "week": 4, "title": "Regulating Your Nervous System", "teaching": "Narcissistic abuse often leaves the nervous system stuck in high alert, long after the danger has passed. Recovery includes physically teaching your body that it's safe now, not just believing it intellectually.", "exercise": "Try one grounding technique today — slow exhale-longer-than-inhale breathing, a short walk, or naming five things you can see. Note how your body feels before and after.", "reflection": "What does your body feel like when it's actually calm? Can you describe it?", "affirmation": "My body is learning that it's safe now."}, {"day": 23, "week": 4, "title": "Managing Triggers", "teaching": "A trigger is your nervous system recognizing something that resembles old danger — a tone of voice, a phrase, a certain silence. Triggers aren't a setback in your healing; they're information about what still needs care.", "exercise": "Identify one trigger you've noticed recently. Write what it reminds you of, and one thing that helped you come back to the present moment.", "reflection": "What do you wish people understood about what triggers actually feel like?", "affirmation": "A trigger is a memory, not a current threat."}, {"day": 24, "week": 4, "title": "Letting Go of the Need for an Apology", "teaching": "Waiting for an apology that may never come keeps your healing tethered to someone else's choices. Closure, it turns out, is something you're allowed to give yourself.", "exercise": "Write the apology you wish you'd received. Then write one sentence about what it would mean to move forward without it.", "reflection": "What would change in your life if you stopped waiting for them to admit what happened?", "affirmation": "I don't need their apology to know the truth of what happened."}, {"day": 25, "week": 4, "title": "Rebuilding Trust in Your Own Perception", "teaching": "Gaslighting specifically targets your ability to trust your own memory and judgment. Rebuilding that trust happens slowly, through small moments of checking your perception against reality and finding it accurate.", "exercise": "Write about one moment recently where your gut instinct turned out to be right. What did that feel like to notice?", "reflection": "What would it take for you to trust your own read of a situation the first time, not the fifth?", "affirmation": "My perception is not broken. It was doubted. Those are different things."}, {"day": 26, "week": 4, "title": "Creating Safety in Daily Life", "teaching": "Healing accelerates when your daily environment actually feels safe — physically, financially, and emotionally. Today is about taking stock of what safety looks like for you, concretely.", "exercise": "List three specific things that would make your daily life feel safer. Choose one small step you can take toward it this week.", "reflection": "What does 'safe' feel like in your body, when you actually feel it?", "affirmation": "I am allowed to build a life that feels safe, on my own terms."}, {"day": 27, "week": 4, "title": "Reconnecting With Joy", "teaching": "Survival mode narrows life down to managing threat. As that threat recedes, joy can feel unfamiliar, even suspicious. Practicing it deliberately helps it feel normal again.", "exercise": "Do one small thing today purely because it brings you joy, with no productivity attached. Write about how it felt to let yourself do it.", "reflection": "When did you last feel real, uncomplicated joy — and what were you doing?", "affirmation": "Joy is not something I have to earn back. It's something I get to have."}, {"day": 28, "week": 4, "title": "Week Four Integration — Your Peace Practice", "teaching": "Peace, for most survivors, isn't a single arrival point — it's a practice, built from small repeated choices. This week gave you several of those tools.", "exercise": "List the three regulation or grounding practices from this week that worked best for you. Commit to keeping one as a daily habit.", "reflection": "What does 'peace' actually look like in your everyday life now, versus how you used to imagine it?", "affirmation": "Peace is something I build, one small choice at a time."}, {"day": 29, "week": 5, "title": "Designing Your Next Chapter", "teaching": "With thirty days of clarity, boundaries, and self-trust behind you, today is about looking forward — not to erase what happened, but to build deliberately on top of it.", "exercise": "Write three things you want your life to include in the next year — relationships, work, habits, or simply how you want to feel on an average Tuesday.", "reflection": "What is one belief about yourself you're carrying forward from this workbook?", "affirmation": "I get to decide what comes next."}, {"day": 30, "week": 5, "title": "Graduation — You Are Free", "teaching": "You did something genuinely hard: you looked directly at a painful chapter, page by page, and kept showing up. That consistency is its own proof of who you are now. This is not the end of healing — it's the foundation for everything after.", "exercise": "Reread your Day 1 entry. Write a short reply to that version of yourself from where you're standing today.", "reflection": "What would you tell someone starting Day 1 of this workbook today?", "affirmation": "I survived. I healed. I am free."}]};
+
+const STORAGE_KEY = 'nf_workbook_progress_v1';
+function loadProgress(){
+  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { completed:{}, entries:{}, lastDay:0 }; }
+  catch(e){ return { completed:{}, entries:{}, lastDay:0 }; }
+}
+function saveProgress(p){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); }catch(e){} }
+let progress = loadProgress();
+let currentDay = progress.lastDay || 0; // 0 = welcome screen
+
+const dayList = document.getElementById('day-list');
+const contentEl = document.getElementById('content');
+const progressFill = document.getElementById('progress-fill');
+const progressCount = document.getElementById('progress-count');
+const topbarTitle = document.getElementById('topbar-title');
+const sidebar = document.getElementById('sidebar');
+const overlayBg = document.getElementById('overlay-bg');
+
+function completedCount(){ return Object.keys(progress.completed).filter(k=>progress.completed[k]).length; }
+
+function updateProgressUI(){
+  const count = completedCount();
+  progressFill.style.width = (count/30*100) + '%';
+  progressCount.textContent = count + ' of 30 days complete';
+}
+
+function renderSidebar(){
+  dayList.innerHTML = '';
+  CURRICULUM.weeks.forEach(week=>{
+    const group = document.createElement('div');
+    group.className = 'week-group';
+    const label = document.createElement('div');
+    label.className = 'week-label';
+    label.textContent = week.title + ' — ' + week.range;
+    group.appendChild(label);
+    CURRICULUM.days.filter(d=>d.week === week.id).forEach(d=>{
+      const btn = document.createElement('button');
+      btn.className = 'day-item' + (d.day === currentDay ? ' active' : '') + (progress.completed[d.day] ? ' done' : '');
+      btn.innerHTML = `<span class="day-check">${progress.completed[d.day] ? '✓' : ''}</span><span>Day ${d.day} — ${d.title}</span>`;
+      btn.addEventListener('click', ()=>{ goToDay(d.day); closeSidebarMobile(); });
+      group.appendChild(btn);
+    });
+    dayList.appendChild(group);
+  });
+}
+
+function closeSidebarMobile(){
+  sidebar.classList.remove('open');
+  overlayBg.classList.remove('show');
+}
+document.getElementById('menu-toggle').addEventListener('click', ()=>{
+  sidebar.classList.add('open');
+  overlayBg.classList.add('show');
+});
+overlayBg.addEventListener('click', closeSidebarMobile);
+
+function renderWelcome(){
+  topbarTitle.textContent = 'Welcome';
+  contentEl.innerHTML = `
+    <div class="welcome">
+      <div class="wc-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h1>Welcome to your 30-Day Interactive Healing Journey.</h1>
+      <p>Everything here lives right in your browser — no downloads, no app. Your answers save automatically on this device as you go, and you can move at your own pace.</p>
+      <div class="welcome-grid">
+        <div class="wf">Trauma bond recovery exercises</div>
+        <div class="wf">Self-worth rebuilding worksheets</div>
+        <div class="wf">Boundary-setting scripts</div>
+        <div class="wf">Daily affirmations</div>
+      </div>
+      <button class="btn btn-primary" id="start-btn" style="padding:14px 30px; font-size:14.5px;">Begin Day 1</button>
+    </div>
+  `;
+  document.getElementById('start-btn').addEventListener('click', ()=>goToDay(1));
+}
+
+function renderDay(dayNum){
+  const d = CURRICULUM.days.find(x=>x.day === dayNum);
+  if(!d){ renderWelcome(); return; }
+  const week = CURRICULUM.weeks.find(w=>w.id === d.week);
+  topbarTitle.textContent = `Day ${d.day} of 30`;
+  const entry = progress.entries[d.day] || {};
+  const isDone = !!progress.completed[d.day];
+
+  let scriptsHtml = '';
+  if(d.scripts && d.scripts.length){
+    scriptsHtml = `<div class="scripts">` + d.scripts.map((s,i)=>`
+      <div class="script-item">
+        <div class="script-label">${s.label}</div>
+        <div class="script-text">"${s.text}"</div>
+        <button class="copy-btn" data-copy="${encodeURIComponent(s.text)}">Copy script</button>
+      </div>
+    `).join('') + `</div>`;
+  }
+
+  contentEl.innerHTML = `
+    <div class="day-eyebrow">${week.title} · ${week.focus}</div>
+    <h1>Day ${d.day} — ${d.title}</h1>
+    <p class="teaching">${d.teaching}</p>
+
+    ${scriptsHtml}
+
+    <div class="card">
+      <h3>Today's Exercise</h3>
+      <p class="prompt">${d.exercise}</p>
+      <textarea id="exercise-input" placeholder="Write here — it saves automatically.">${entry.exercise || ''}</textarea>
+      <div class="save-hint" id="exercise-hint">&nbsp;</div>
+    </div>
+
+    <div class="card">
+      <h3>Reflection Journal</h3>
+      <p class="prompt">${d.reflection}</p>
+      <textarea id="reflection-input" placeholder="Write here — it saves automatically.">${entry.reflection || ''}</textarea>
+      <div class="save-hint" id="reflection-hint">&nbsp;</div>
+    </div>
+
+    <div class="affirmation-card">
+      <div class="aff-label">Today's Affirmation</div>
+      <p>"${d.affirmation}"</p>
+    </div>
+
+    <div class="complete-row">
+      <input type="checkbox" id="complete-check" ${isDone ? 'checked' : ''}>
+      <label for="complete-check">Mark Day ${d.day} complete</label>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-outline" id="prev-btn" ${d.day === 1 ? 'disabled' : ''}>← Previous Day</button>
+      <button class="btn btn-primary" id="next-btn" ${d.day === 30 ? 'disabled' : ''}>Next Day →</button>
+    </div>
+  `;
+
+  document.getElementById('exercise-input').addEventListener('input', (e)=>{
+    if(!progress.entries[d.day]) progress.entries[d.day] = {};
+    progress.entries[d.day].exercise = e.target.value;
+    saveProgress(progress);
+    flashHint('exercise-hint');
+  });
+  document.getElementById('reflection-input').addEventListener('input', (e)=>{
+    if(!progress.entries[d.day]) progress.entries[d.day] = {};
+    progress.entries[d.day].reflection = e.target.value;
+    saveProgress(progress);
+    flashHint('reflection-hint');
+  });
+  document.getElementById('complete-check').addEventListener('change', (e)=>{
+    progress.completed[d.day] = e.target.checked;
+    saveProgress(progress);
+    updateProgressUI();
+    renderSidebar();
+  });
+  document.getElementById('prev-btn').addEventListener('click', ()=>goToDay(d.day - 1));
+  document.getElementById('next-btn').addEventListener('click', ()=>goToDay(d.day + 1));
+  contentEl.querySelectorAll('.copy-btn').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const text = decodeURIComponent(btn.dataset.copy);
+      try{ await navigator.clipboard.writeText(text); }catch(err){}
+      btn.textContent = 'Copied ✓';
+      btn.classList.add('copied');
+      setTimeout(()=>{ btn.textContent = 'Copy script'; btn.classList.remove('copied'); }, 1600);
+    });
+  });
+}
+
+let hintTimer;
+function flashHint(id){
+  const el = document.getElementById(id);
+  el.textContent = 'Saved';
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(()=>{ el.textContent = '\u00a0'; }, 1400);
+}
+
+function goToDay(n){
+  currentDay = n;
+  progress.lastDay = n;
+  saveProgress(progress);
+  if(n === 0) renderWelcome(); else renderDay(n);
+  renderSidebar();
+  document.querySelector('.main').scrollTo({top:0, behavior:'smooth'});
+}
+
+renderSidebar();
+if(currentDay === 0) renderWelcome(); else renderDay(currentDay);
+updateProgressUI();
+</script>
+
+</body>
+</html>
